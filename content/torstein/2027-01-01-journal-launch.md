@@ -4,7 +4,7 @@ author: Torstein
 milestone: journal-launch
 date: 2027-01-01
 type: milestone
-status: draft
+status: published
 ---
 
 # NexHive's History
