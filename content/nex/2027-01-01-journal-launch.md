@@ -8,5 +8,3 @@ status: draft
 ---
 
 Draft placeholder for Nex's first published entry. Flip `status` to `published` when ready.
-
-![Screenshot description](./images/my-screenshot.png)
