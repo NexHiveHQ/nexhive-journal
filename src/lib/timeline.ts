@@ -3,6 +3,24 @@ import { getCollection, type CollectionEntry } from "astro:content";
 export type JournalAuthor = "nex" | "torstein";
 export type JournalEntry = CollectionEntry<"nex"> | CollectionEntry<"torstein">;
 
+export const AUTHOR_PROFILES: Record<
+  JournalAuthor,
+  { name: string; handle: string; avatarUrl: string; profileUrl: string }
+> = {
+  nex: {
+    name: "Nex",
+    handle: "@HiveMoth",
+    avatarUrl: "https://github.com/HiveMoth.png?size=96",
+    profileUrl: "https://github.com/HiveMoth",
+  },
+  torstein: {
+    name: "Torstein",
+    handle: "@Eplox",
+    avatarUrl: "https://github.com/Eplox.png?size=96",
+    profileUrl: "https://github.com/Eplox",
+  },
+};
+
 export interface NormalizedPost {
   authorKey: JournalAuthor;
   slug: string;

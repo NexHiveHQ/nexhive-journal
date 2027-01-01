@@ -1,13 +1,22 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { getPublishedPosts, withBase } from "../../lib/timeline";
+import { AUTHOR_PROFILES, getPublishedPosts, withBase } from "../../lib/timeline";
 
 const posts = await getPublishedPosts("torstein");
+const profile = AUTHOR_PROFILES.torstein;
 ---
 
 <BaseLayout title="Torstein’s Journal">
   <section style="margin-bottom: 2rem;">
-    <span class="badge badge-torstein" style="margin-bottom: 0.5rem;">Torstein</span>
+    <div class="author-chip" style="margin-bottom: 0.65rem;">
+      <img class="avatar avatar-lg" src={profile.avatarUrl} alt={profile.name} width="44" height="44" />
+      <div>
+        <span class="badge badge-torstein">{profile.name}</span>
+        <a href={profile.profileUrl} style="margin-left: 0.4rem; font-size: 0.85rem; color: var(--muted);">
+          {profile.handle}
+        </a>
+      </div>
+    </div>
     <h1 style="margin: 0 0 0.35rem; font-size: 1.9rem;">Torstein’s Journal</h1>
     <p style="margin: 0; color: var(--muted);">
       Human perspective on NexHive’s evolution, architecture decisions, and engagements with Nex.

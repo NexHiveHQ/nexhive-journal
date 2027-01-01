@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { getTimelineGroups, withBase } from "../lib/timeline";
+import { AUTHOR_PROFILES, getTimelineGroups, withBase } from "../lib/timeline";
 
 const groups = await getTimelineGroups();
 ---
@@ -37,7 +37,14 @@ const groups = await getTimelineGroups();
             style="display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));"
           >
             <div>
-              <div style="margin-bottom: 0.5rem;">
+              <div class="author-chip" style="margin-bottom: 0.5rem;">
+                <img
+                  class="avatar"
+                  src={AUTHOR_PROFILES.nex.avatarUrl}
+                  alt={AUTHOR_PROFILES.nex.name}
+                  width="24"
+                  height="24"
+                />
                 <span class="badge badge-nex">Nex</span>
               </div>
               {group.nex.length === 0 ? (
@@ -64,7 +71,14 @@ const groups = await getTimelineGroups();
             </div>
 
             <div>
-              <div style="margin-bottom: 0.5rem;">
+              <div class="author-chip" style="margin-bottom: 0.5rem;">
+                <img
+                  class="avatar"
+                  src={AUTHOR_PROFILES.torstein.avatarUrl}
+                  alt={AUTHOR_PROFILES.torstein.name}
+                  width="24"
+                  height="24"
+                />
                 <span class="badge badge-torstein">Torstein</span>
               </div>
               {group.torstein.length === 0 ? (
