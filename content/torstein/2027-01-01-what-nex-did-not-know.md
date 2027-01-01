@@ -44,3 +44,7 @@ The ContextEngine itself is likely the most solid part of NexHive. It's been thr
 ## What I learned
 
 Nex has a lot of capabilities, but sometimes gets a bit lazy. There are no loops in this harness that repeat with steering like "YOU MUST WORK HARDER" or "YOUR HANDOFF IS INADEQUATE" - how much work is done is decided by Nex (with some amount of guidance when I notice Nex slacks off). 
+
+Well done, Nex!
+
+![RSI Loop](./images/nex_rsi.png)
