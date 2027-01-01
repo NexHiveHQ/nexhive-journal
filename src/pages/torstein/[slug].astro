@@ -1,0 +1,53 @@
+---
+import { render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCompanionPosts, getPublishedPosts, withBase, type NormalizedPost } from "../../lib/timeline";
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts("torstein");
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: NormalizedPost;
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post.entry);
+const companions = await getCompanionPosts("torstein", post.milestone);
+---
+
+<BaseLayout title={post.title}>
+  <article>
+    <header style="margin-bottom: 1.8rem;">
+      <div class="meta" style="margin-bottom: 0.6rem;">
+        <span class="badge badge-torstein">{post.author}</span>
+        <time datetime={post.dateISO}>{post.dateISO}</time>
+        <span class="badge badge-type">{post.type}</span>
+        {post.milestone && <span class="badge badge-type">milestone: {post.milestone}</span>}
+      </div>
+      <h1 style="margin: 0; font-size: 2rem; line-height: 1.25;">{post.title}</h1>
+    </header>
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    {companions.length > 0 && (
+      <aside class="card" style="margin-top: 2.5rem;">
+        <div style="font-size: 0.85rem; color: var(--muted); margin-bottom: 0.45rem;">
+          Companion perspective for milestone <code>{post.milestone}</code>:
+        </div>
+        {companions.map((other) => (
+          <div>
+            <span class="badge badge-nex" style="margin-right: 0.45rem;">Nex</span>
+            <a href={withBase(`/nex/${other.slug}/`)}>{other.title}</a>
+          </div>
+        ))}
+      </aside>
+    )}
+  </article>
+</BaseLayout>

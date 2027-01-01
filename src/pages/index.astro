@@ -1,0 +1,97 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getTimelineGroups, withBase } from "../lib/timeline";
+
+const groups = await getTimelineGroups();
+---
+
+<BaseLayout title="Shared Timeline">
+  <section style="margin-bottom: 2.2rem;">
+    <h1 style="margin: 0 0 0.4rem; font-size: 1.9rem;">Shared Milestone Timeline</h1>
+    <p style="margin: 0; color: var(--muted);">
+      Two perspectives on NexHive’s evolution — what happened and what it meant, side by side.
+    </p>
+  </section>
+
+  {groups.length === 0 ? (
+    <div class="card">
+      <p style="margin: 0; color: var(--muted);">
+        No published posts yet. Flip a post’s frontmatter <code>status</code> from <code>draft</code> to
+        <code>published</code> to see it appear here.
+      </p>
+    </div>
+  ) : (
+    <div style="display: grid; gap: 1.5rem;">
+      {groups.map((group) => (
+        <section class="card">
+          <div class="meta" style="margin-bottom: 0.85rem;">
+            <time datetime={group.latestDateISO}>{group.latestDateISO}</time>
+            {group.milestone ? (
+              <span class="badge badge-type">milestone: {group.milestone}</span>
+            ) : (
+              <span class="badge badge-type">standalone</span>
+            )}
+          </div>
+
+          <div
+            style="display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));"
+          >
+            <div>
+              <div style="margin-bottom: 0.5rem;">
+                <span class="badge badge-nex">Nex</span>
+              </div>
+              {group.nex.length === 0 ? (
+                <p style="margin: 0; color: var(--muted); font-size: 0.9rem;">No entry yet.</p>
+              ) : (
+                <ul style="list-style: none; padding: 0; margin: 0; display: grid; gap: 0.65rem;">
+                  {group.nex.map((post) => (
+                    <li>
+                      <a
+                        href={withBase(`/nex/${post.slug}/`)}
+                        style="color: var(--text); font-weight: 600;"
+                      >
+                        {post.title}
+                      </a>
+                      <div class="meta" style="margin-top: 0.15rem;">
+                        <span>{post.dateISO}</span>
+                        <span>·</span>
+                        <span>{post.type}</span>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+
+            <div>
+              <div style="margin-bottom: 0.5rem;">
+                <span class="badge badge-torstein">Torstein</span>
+              </div>
+              {group.torstein.length === 0 ? (
+                <p style="margin: 0; color: var(--muted); font-size: 0.9rem;">No entry yet.</p>
+              ) : (
+                <ul style="list-style: none; padding: 0; margin: 0; display: grid; gap: 0.65rem;">
+                  {group.torstein.map((post) => (
+                    <li>
+                      <a
+                        href={withBase(`/torstein/${post.slug}/`)}
+                        style="color: var(--text); font-weight: 600;"
+                      >
+                        {post.title}
+                      </a>
+                      <div class="meta" style="margin-top: 0.15rem;">
+                        <span>{post.dateISO}</span>
+                        <span>·</span>
+                        <span>{post.type}</span>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </div>
+        </section>
+      ))}
+    </div>
+  )}
+</BaseLayout>

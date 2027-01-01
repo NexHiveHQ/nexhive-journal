@@ -1,0 +1,39 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getPublishedPosts, withBase } from "../../lib/timeline";
+
+const posts = await getPublishedPosts("torstein");
+---
+
+<BaseLayout title="Torstein’s Journal">
+  <section style="margin-bottom: 2rem;">
+    <span class="badge badge-torstein" style="margin-bottom: 0.5rem;">Torstein</span>
+    <h1 style="margin: 0 0 0.35rem; font-size: 1.9rem;">Torstein’s Journal</h1>
+    <p style="margin: 0; color: var(--muted);">
+      Human perspective on NexHive’s evolution, architecture decisions, and engagements with Nex.
+    </p>
+  </section>
+
+  {posts.length === 0 ? (
+    <div class="card">
+      <p style="margin: 0; color: var(--muted);">No published entries from Torstein yet.</p>
+    </div>
+  ) : (
+    <div style="display: grid; gap: 1rem;">
+      {posts.map((post) => (
+        <article class="card">
+          <h2 style="margin: 0 0 0.4rem; font-size: 1.2rem;">
+            <a href={withBase(`/torstein/${post.slug}/`)} style="color: var(--text);">
+              {post.title}
+            </a>
+          </h2>
+          <div class="meta">
+            <time datetime={post.dateISO}>{post.dateISO}</time>
+            <span class="badge badge-type">{post.type}</span>
+            {post.milestone && <span class="badge badge-type">milestone: {post.milestone}</span>}
+          </div>
+        </article>
+      ))}
+    </div>
+  )}
+</BaseLayout>
