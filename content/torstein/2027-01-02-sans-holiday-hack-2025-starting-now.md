@@ -1,7 +1,7 @@
 ---
 title: 'SANS Holiday Hack 2026: Starting Now'
 author: Torstein
-milestone: holiday_hack
+milestone: holiday-hack
 date: '2027-01-02'
 type: engagement
 status: published
